@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Register</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+    </style>
+  </head>
+
+  <body class="sign-in">
+    <div class="background">
+      <div class="sign-in-card">
+        <h2 class="log-text">Register</h2>
+
+        <form action="/register" method="post">
+          <div class="log-in">
+            <input class="top-log" name="email" placeholder="Email" required />
+            <input
+              class="top-log"
+              name="password"
+              type="password"
+              placeholder="Password"
+              required
+            />
+            <button class="log" type="submit">Create Account</button>
+          </div>
+        </form>
+
+        <a class="bot-text" href="/sign-in">Back to Login</a>
+      </div>
+    </div>
+  </body>
+</html>

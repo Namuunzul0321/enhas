@@ -1,0 +1,13 @@
+<div th:fragment="productButton">
+  <div class="product-card">
+    <img
+      th:src="${product.productImg}"
+      alt="Product"
+      class="w-[200px] h-[200px] rounded-xl shadow"
+    />
+    <div class="p-2 text-center">
+      <h3 th:text="${product.productName}">Product</h3>
+      <p th:text="'₮' + ${product.productPrice}">₮1,000</p>
+    </div>
+  </div>
+</div>

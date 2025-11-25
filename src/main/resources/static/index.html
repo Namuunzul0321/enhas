@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gifty — Landing</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+    </style>
+  </head>
+  <body class="nuur">
+    <header th:replace="components/header :: header"></header>
+
+    <main class="center">
+      <span class="TransText">Enhas</span>
+      <div class="garnuud">
+        <img class="gar" src="/images/point.png" />
+        <p><a href="/home" class="btn">Welcome</a></p>
+        <img class="gar" src="/images/point2.png" />
+      </div>
+    </main>
+
+    <footer th:replace="components/footer :: footer"></footer>
+  </body>
+</html>

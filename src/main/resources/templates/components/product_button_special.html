@@ -1,0 +1,13 @@
+<div th:fragment="productButtonSpecial">
+  <div class="product-card-special">
+    <img
+      th:src="${product.productImg}"
+      alt="Product"
+      class="w-[200px] h-[200px] rounded-full border-4 border-pink-400 shadow-lg"
+    />
+    <h3
+      th:text="${product.productName}"
+      class="mt-2 font-bold text-center"
+    ></h3>
+  </div>
+</div>

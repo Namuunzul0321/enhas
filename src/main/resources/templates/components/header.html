@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <link rel="stylesheet" th:href="@{/css/style.css}" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+    </style>
+  </head>
+
+  <body>
+    <div th:fragment="header">
+      <div class="header-wrapper">
+        <div class="logo">
+          <img class="christmas" src="/images/christmas-logo.png" />
+          <div>
+            <a href="/home" class="header-logo"> EnhaS </a>
+          </div>
+          <img class="christmas" src="/images/christmas-logo.png" />
+        </div>
+        <div class="header-right">
+          <a href="/cart">
+            <button class="header-btn">
+              <img src="/images/cart.png" />
+              <span class="sags1"
+                >Сагс
+                <div class="header-cart-count" th:text="${cartCount}">0</div>
+              </span>
+            </button>
+          </a>
+
+          <div
+            th:if="${isAuthenticated}"
+            style="display: flex; gap: 10px; align-items: center"
+          >
+            <span th:text="${username}" style="font-size: 16px"></span>
+
+            <form action="/logout" method="get">
+              <button class="header-login-btn">Гарах</button>
+            </form>
+          </div>
+
+          <a href="/sign-in" th:if="${!isAuthenticated}">
+            <button class="header-btn">
+              <img src="/images/user.png" />
+              <span>Нэвтрэх</span>
+            </button>
+          </a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

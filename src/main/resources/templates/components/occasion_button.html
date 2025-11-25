@@ -1,0 +1,13 @@
+<div th:fragment="occasionButton">
+  <a th:href="${occasion.link}" class="occasion-card">
+    <img
+      th:src="${occasion.img}"
+      th:alt="${occasion.name}"
+      class="w-[200px] h-[200px] rounded-xl shadow-md"
+    />
+    <div class="text-center mt-2">
+      <div class="font-bold text-lg" th:text="${occasion.name}">Occasion</div>
+      <div class="text-sm text-gray-500" th:text="${occasion.date}">02.14</div>
+    </div>
+  </a>
+</div>

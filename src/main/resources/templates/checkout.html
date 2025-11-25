@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Checkout</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+    </style>
+  </head>
+  <body>
+    <div th:replace="components/header :: header"></div>
+
+    <main class="tulburMedeelel">
+      <h2>Төлбөрийн мэдээлэл</h2>
+
+      <div class="baraa">
+        <h3>Сонгосон бараа</h3>
+        <ul>
+          <li th:each="it : ${items}">
+            <span th:text="${it.name}"></span> —
+            <span th:text="${it.quantity}"></span> ×
+            <span th:text="${it.price}">₮</span>
+          </li>
+        </ul>
+
+        <p>
+          <strong>Нийт дүн:</strong>
+          <span th:text="${totalPrice} + ' ₮'">0 ₮</span>
+        </p>
+      </div>
+
+      <div class="bank">
+        <div>
+          <h3>Банкны мэдээлэл (Төлбөр хийх)</h3>
+          <p>Данс: 123-456789-01</p>
+          <p>Хүлээн авагч: EnhaS</p>
+          <p>Банк: Хаан банк</p>
+        </div>
+
+        <form action="/cart/confirm-payment" method="post">
+          <div th:each="it : ${items}">
+            <input
+              type="hidden"
+              name="paidProductIds"
+              th:value="${it.productId}"
+            />
+          </div>
+
+          <div>
+            <button class="tulburhiisen" type="submit">
+              Би төлбөр хийсэн — Батлах
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

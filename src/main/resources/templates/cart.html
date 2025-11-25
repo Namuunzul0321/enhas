@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Shopping Cart</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+    </style>
+  </head>
+  <body>
+    <header>
+      <div th:replace="components/header :: header"></div>
+    </header>
+    <div class="sags">
+      <h1>Сагс</h1>
+
+      <table class="table">
+        <thead>
+          <tr class="table1">
+            <th>Image</th>
+            <th style="margin-left: 180px">Product</th>
+            <th style="margin-left: 40px">Price</th>
+            <th style="margin-left: 50px">Quantity</th>
+            <th style="margin-left: 95px">Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr th:each="item : ${items}" class="table2">
+            <td>
+              <img
+                th:src="${item.imageUrl}"
+                alt="Product Image"
+                class="sagsZurag"
+              />
+            </td>
+            <td th:text="${item.name}">Product Name</td>
+            <td th:text="${item.price}">0.0</td>
+            <td>
+              <form th:action="@{/cart/update}" method="post">
+                <input
+                  type="hidden"
+                  name="productId"
+                  th:value="${item.productId}"
+                />
+                <input
+                  type="number"
+                  name="qty"
+                  th:value="${item.quantity}"
+                  min="1"
+                  class="Too"
+                />
+                <button type="submit">Update</button>
+              </form>
+            </td>
+            <td th:text="${item.total}">0.0</td>
+            <td>
+              <form th:action="@{/cart/remove}" method="post">
+                <input
+                  type="hidden"
+                  name="productId"
+                  th:value="${item.productId}"
+                />
+                <button type="submit">Remove</button>
+              </form>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="total">
+        <strong>Cart Total: </strong>
+        <span th:text="${totalPrice}">0.0</span>
+      </div>
+
+      <a href="/checkout">Tulbur tuluh</a>
+    </div>
+  </body>
+</html>

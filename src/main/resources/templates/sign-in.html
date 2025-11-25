@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <link rel="stylesheet" href="/css/style.css" />
+    <meta charset="UTF-8" />
+    <title>Login</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+    </style>
+  </head>
+
+  <body class="sign-in">
+    <div class="background">
+      <div class="sign-in-card">
+        <h2 class="log-text">Login</h2>
+
+        <form th:action="@{/login}" method="post">
+          <div class="log-in">
+            <input
+              class="top-log"
+              type="text"
+              name="username"
+              placeholder="Email"
+              required
+            />
+
+            <input
+              class="top-log"
+              type="password"
+              name="password"
+              placeholder="Password"
+              required
+            />
+
+            <button class="log" type="submit">Login</button>
+          </div>
+        </form>
+
+        <p th:if="${param.error}" style="color: red">Invalid credentials!</p>
+
+        <a class="bot-text" href="/register">Register</a>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gifty — Home</title>
+    <link rel="stylesheet" href="/css/style.css" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Winky+Rough:ital,wght@0,300..900;1,300..900&display=swap");
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <div th:replace="components/header :: header"></div>
+    </header>
+    <main class="container">
+      <div class="yoo">
+        <!-- Announcement area -->
+        <section class="announcement-area">
+          <div
+            th:if="${announcement}"
+            class="announcement"
+            th:text="${announcement}"
+          ></div>
+
+          <!-- ADMIN ONLY -->
+          <form
+            th:if="${isAdmin}"
+            action="/announcement"
+            method="post"
+            class="admin-form"
+          >
+            <input type="text" name="text" placeholder="Edit announcement..." />
+            <button type="submit" class="btn small">Save Announcement</button>
+          </form>
+        </section>
+
+        <!-- Add product — ADMIN ONLY -->
+        <section class="add-product" th:if="${isAdmin}">
+          <h2 class="btn">Add product</h2>
+
+          <form action="/product" method="post" class="product-form">
+            <input name="name" placeholder="Name" required />
+
+            <input
+              name="imageUrl"
+              placeholder="Image URL"
+              value="/images/sample.jpg"
+              required
+            />
+
+            <input
+              name="price"
+              placeholder="Price"
+              type="number"
+              step="0.01"
+              required
+            />
+
+            <input name="description" placeholder="Description" required />
+
+            <button type="submit" class="btn">Add</button>
+          </form>
+        </section>
+      </div>
+      <h2>Angilal</h2>
+      <div th:replace="components/angilal :: angilal"></div>
+
+      <h2>Smell</h2>
+      <div th:replace="components/uner :: uner"></div>
+      <h2>Category</h2>
+      <section class="products-grid" th:if="${products}">
+        <div th:each="p : ${products}" class="product-card">
+          <img th:src="${p.imageUrl}" alt="product" />
+          <h3 th:text="${p.name}">Name</h3>
+          <p th:text="${p.description}">desc</p>
+          <strong th:text="${p.price} + ' ₮'">0 ₮</strong>
+          <form th:action="@{/cart/add}" method="post">
+            <input type="hidden" name="productId" th:value="${p.id}" />
+            <input type="hidden" name="qty" value="1" />
+            <button class="sagslah" type="submit">Сагслах</button>
+          </form>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div th:replace="components/footer :: footer"></div>
+    </footer>
+    <script src="/js/home.js"></script>
+  </body>
+</html>
